@@ -1,0 +1,64 @@
+# ==========================================
+# ServerGuide Configuration
+# ==========================================
+
+# Server rules displayed by /rule
+rule:
+  - "<gold>Server Rules"
+  - ""
+  - "This is a temporary configuration."
+  - "Edit this section to customize your server rules."
+  - ""
+  - "<$example>Hover and Click Test<$/example>"
+
+# Server information displayed by /info
+info:
+  - "<gold>Server Information"
+  - ""
+  - "ServerGuide is working correctly."
+  - "This is a temporary configuration."
+
+# ==========================================
+# Method Configuration
+# ==========================================
+#
+# Methods allow you to add Hover and Click events
+# to specific text.
+#
+# Syntax:
+#   <$method_name>Text<$/method_name>
+#
+# Events apply only to the text inside the tags.
+#
+# Available settings:
+#
+# hover:
+#   A list of text lines displayed when hovering.
+#   Supports color tags.
+#
+# click:
+#   Defines the action performed when clicking.
+#
+#   type:
+#     url     - Opens a URL in the browser.
+#     command - Executes a command as the player.
+#     copy    - Copies text to the clipboard.
+#
+#   value:
+#     The URL, command, or text to use.
+#     Must be a single string.
+#
+# Hover and Click can be used together.
+# All settings are optional.
+#
+# ==========================================
+
+method:
+  example:
+    hover:
+      - "<yellow>Hover Event Test"
+      - "<gray>This is a temporary message."
+
+    click:
+      type: copy
+      value: "ServerGuide is working!"

@@ -1,4 +1,4 @@
-package com.mixplus.serverGuide.common.parser;
+package com.mixplus.serverGuide.parser;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;

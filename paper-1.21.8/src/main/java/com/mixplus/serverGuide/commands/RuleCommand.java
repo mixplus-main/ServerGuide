@@ -1,6 +1,6 @@
 package com.mixplus.serverGuide.commands;
 
-import com.mixplus.serverGuide.common.parser.TextParser;
+import com.mixplus.serverGuide.parser.TextParser;
 import com.mixplus.serverGuide.storage.FileConfigStorage;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;

@@ -1,8 +1,3 @@
-plugins {
-    java
-    base
-}
-
 allprojects {
     group = rootProject.property("group")!!
 
@@ -12,7 +7,7 @@ allprojects {
 }
 
 subprojects {
-    version = "${rootProject.findProperty("version")}-${findProperty("minecraft-version")}"
+    version = "${rootProject.findProperty("version")}-${findProperty("minecraft_version")}"
 
     tasks.withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"

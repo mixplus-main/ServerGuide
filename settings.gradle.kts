@@ -1,4 +1,4 @@
-rootProject.name = "SeverGuide"
+rootProject.name = "ServerGuide"
 
 include(":common")
 include(":paper-1.21.8")

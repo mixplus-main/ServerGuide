@@ -11,12 +11,39 @@ rule:
   - ""
   - "<$example>Hover and Click Test<$/example>"
 
+
+# Additional rules displayed by /rule <id>
+# Each key represents a rule ID.
+# Example: /rule one
+rules:
+  one:
+    - "<$example><green>this Rule one<$/example>"
+
+  tow:
+    - "<$example><blue>this Rule tow<$/example>"
+
+
+
+
+
 # Server information displayed by /info
 info:
   - "<gold>Server Information"
   - ""
   - "ServerGuide is working correctly."
   - "This is a temporary configuration."
+
+
+# Additional information displayed by /info <id>
+# Each key represents an information ID.
+# Example: /info one
+infos:
+  one:
+    - "<$example><green>this Rule one<$/example>"
+
+  tow:
+    - "<$example><blue>this Rule tow<$/example>"
+
 
 # ==========================================
 # Method Configuration

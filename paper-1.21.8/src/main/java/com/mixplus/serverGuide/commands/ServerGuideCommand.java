@@ -1,5 +1,6 @@
 package com.mixplus.serverGuide.commands;
 
+import com.mixplus.library.utils.StringUtils;
 import com.mixplus.serverGuide.storage.FileConfigStorage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -53,9 +54,12 @@ public class ServerGuideCommand implements CommandExecutor, TabCompleter {
             @NotNull String @NotNull [] args
     ) {
         if (args.length == 1) {
-            return Stream.of("reload")
-                    .filter(s -> s.startsWith(args[0].toLowerCase(Locale.ROOT)))
-                    .toList();
+            return StringUtils.filter.startsWith(
+                    List.of("reload"),
+                    args[0],
+                    true,
+                    true
+            );
         }
 
         return List.of();

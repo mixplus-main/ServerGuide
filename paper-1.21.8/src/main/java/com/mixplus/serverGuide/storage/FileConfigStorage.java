@@ -1,6 +1,7 @@
 package com.mixplus.serverGuide.storage;
 
 
+import com.mixplus.library.utils.MapUtils;
 import com.mixplus.serverGuide.common.storage.ConfigStorage;
 import com.mixplus.serverGuide.common.storage.ServerGuideConfig;
 import org.bukkit.configuration.ConfigurationSection;
@@ -15,7 +16,11 @@ public class FileConfigStorage implements ConfigStorage {
     private ServerGuideConfig serverGuideConfig;
 
     private final List<String> rule = new LinkedList<>();
+    private final Map<String, List<String>> rules = new LinkedHashMap<>();
+
     private final List<String> info = new LinkedList<>();
+    private final Map<String, List<String>> infos = new LinkedHashMap<>();
+
     private final Map<String, Object> method = new LinkedHashMap<>();
 
     public FileConfigStorage(JavaPlugin plugin) {
@@ -39,15 +44,55 @@ public class FileConfigStorage implements ConfigStorage {
         this.rule.addAll(fileConfiguration.getStringList("rule"));
         this.info.addAll(fileConfiguration.getStringList("info"));
 
-        ConfigurationSection configurationSection = fileConfiguration.getConfigurationSection("method");
+        ConfigurationSection methodSection = fileConfiguration.getConfigurationSection("method");
 
-        if (configurationSection != null) {
-            method.putAll(toMap(configurationSection));
+        if (methodSection != null) {
+            method.putAll(toMap(methodSection));
+        }
+
+        ConfigurationSection rulesSection = fileConfiguration.getConfigurationSection("rules");
+
+        if (rulesSection != null) {
+            rules.putAll(MapUtils.convertValues(
+                    toMap(rulesSection),
+                    value -> {
+                        if (value instanceof List<?> list) {
+                            return list.stream()
+                                    .map(String.class::cast)
+                                    .toList();
+                        }
+
+                        throw new IllegalArgumentException(
+                                "Expected List<String>, got: " + value.getClass()
+                        );
+                    }
+            ));
+        }
+
+        ConfigurationSection infosSection = fileConfiguration.getConfigurationSection("infos");
+
+        if (infosSection != null) {
+            infos.putAll(MapUtils.convertValues(
+                    toMap(infosSection),
+                    value -> {
+                        if (value instanceof List<?> list) {
+                            return list.stream()
+                                    .map(String.class::cast)
+                                    .toList();
+                        }
+
+                        throw new IllegalArgumentException(
+                                "Expected List<String>, got: " + value.getClass()
+                        );
+                    }
+            ));
         }
 
         this.serverGuideConfig = new ServerGuideConfig(
                 rule,
+                rules,
                 info,
+                infos,
                 method
         );
 
@@ -99,7 +144,7 @@ public class FileConfigStorage implements ConfigStorage {
     }
 
     private Map<String, Object> toMap(ConfigurationSection section) {
-        Map<String, Object> result = new HashMap<>();
+        Map<String, Object> result = new LinkedHashMap<>();
 
         for (String key : section.getKeys(false)) {
             Object value = section.get(key);

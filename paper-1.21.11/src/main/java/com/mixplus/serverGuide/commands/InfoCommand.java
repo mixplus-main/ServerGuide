@@ -1,21 +1,25 @@
 package com.mixplus.serverGuide.commands;
 
-import com.mixplus.serverGuide.parser.TextParser;
+import com.mixplus.library.utils.StringUtils;
+import com.mixplus.serverGuide.common.storage.ServerGuideConfig;
+import com.mixplus.serverGuide.sender.GuideSender;
 import com.mixplus.serverGuide.storage.FileConfigStorage;
-
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.jetbrains.annotations.NotNull;
 
-public class InfoCommand implements CommandExecutor {
-    private final TextParser textParser;
-    private final FileConfigStorage fileConfigStorage;
+import java.util.List;
+import java.util.Map;
 
-    public InfoCommand(TextParser textParser, FileConfigStorage fileConfigStorage) {
-        this.textParser = textParser;
+public class InfoCommand implements CommandExecutor, TabCompleter {
+    private final FileConfigStorage fileConfigStorage;
+    private final GuideSender guideSender;
+
+    public InfoCommand(FileConfigStorage fileConfigStorage, GuideSender guideSender) {
         this.fileConfigStorage = fileConfigStorage;
+        this.guideSender = guideSender;
 
     }
 
@@ -26,13 +30,40 @@ public class InfoCommand implements CommandExecutor {
             @NotNull String label,
             @NotNull String @NotNull [] args
     ) {
-        for (String text : fileConfigStorage.get().info()) {
-            sender.sendMessage(
-                    textParser.parser(text, NamedTextColor.WHITE, fileConfigStorage.get().method())
-            );
+        ServerGuideConfig serverGuideConfig = fileConfigStorage.get();
+        Map<String, Object> method = serverGuideConfig.method();
 
+        if (args.length != 1) {
+            return guideSender.send(
+                    sender,
+                    serverGuideConfig.info(),
+                    method
+            );
         }
 
-        return true;
+        return guideSender.send(
+                sender,
+                serverGuideConfig.infos().get(args[0]),
+                method
+        );
+    }
+
+    @Override
+    public List<String> onTabComplete(
+            @NotNull CommandSender sender,
+            @NotNull Command command,
+            @NotNull String label,
+            @NotNull String @NotNull [] args
+    ) {
+        if (args.length != 1) {
+            return List.of();
+        }
+
+        return StringUtils.filter.startsWith(
+                fileConfigStorage.get().infos().keySet(),
+                args[0],
+                true,
+                true
+        );
     }
 }

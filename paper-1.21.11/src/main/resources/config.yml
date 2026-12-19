@@ -2,28 +2,6 @@
 # ServerGuide Configuration
 # ==========================================
 
-# Server rules displayed by /rule
-rule:
-  - "<gold>Server Rules"
-  - ""
-  - "This is a temporary configuration."
-  - "Edit this section to customize your server rules."
-  - ""
-  - "<$example>Hover and Click Test<$/example>"
-
-
-# Additional rules displayed by /rule <id>
-# Each key represents a rule ID.
-# Example: /rule one
-rules:
-  one:
-    - "<$example><green>this Rule one<$/example>"
-
-  tow:
-    - "<$example><blue>this Rule tow<$/example>"
-
-
-
 
 
 # Server information displayed by /info
@@ -38,6 +16,28 @@ info:
 # Each key represents an information ID.
 # Example: /info one
 infos:
+  one:
+    - "<$example><green>this Rule one<$/example>"
+
+  tow:
+    - "<$example><blue>this Rule tow<$/example>"
+
+
+
+# Server rules displayed by /rule
+rule:
+  - "<gold>Server Rules"
+  - ""
+  - "This is a temporary configuration."
+  - "Edit this section to customize your server rules."
+  - ""
+  - "<$example>Hover and Click Test<$/example>"
+
+
+# Additional rules displayed by /rule <id>
+# Each key represents a rule ID.
+# Example: /rule one
+rules:
   one:
     - "<$example><green>this Rule one<$/example>"
 

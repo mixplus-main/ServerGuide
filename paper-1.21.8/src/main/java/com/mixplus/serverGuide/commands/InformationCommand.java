@@ -1,6 +1,7 @@
 package com.mixplus.serverGuide.commands;
 
 import com.mixplus.library.utils.StringUtils;
+import com.mixplus.serverGuide.common.storage.ParserMode;
 import com.mixplus.serverGuide.common.storage.ServerGuideConfig;
 import com.mixplus.serverGuide.sender.GuideSender;
 import com.mixplus.serverGuide.storage.FileConfigStorage;
@@ -13,11 +14,11 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.Map;
 
-public class InfoCommand implements CommandExecutor, TabCompleter {
+public class InformationCommand implements CommandExecutor, TabCompleter {
     private final FileConfigStorage fileConfigStorage;
     private final GuideSender guideSender;
 
-    public InfoCommand(FileConfigStorage fileConfigStorage, GuideSender guideSender) {
+    public InformationCommand(FileConfigStorage fileConfigStorage, GuideSender guideSender) {
         this.fileConfigStorage = fileConfigStorage;
         this.guideSender = guideSender;
 
@@ -36,15 +37,15 @@ public class InfoCommand implements CommandExecutor, TabCompleter {
         if (args.length != 1) {
             return guideSender.send(
                     sender,
-                    serverGuideConfig.info(),
-                    method
+                    null,
+                    ParserMode.Info
             );
         }
 
         return guideSender.send(
                 sender,
-                serverGuideConfig.infos().get(args[0]),
-                method
+                args[0],
+                ParserMode.Infos
         );
     }
 

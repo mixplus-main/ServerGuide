@@ -1,6 +1,7 @@
 package com.mixplus.serverGuide.commands;
 
 import com.mixplus.library.utils.StringUtils;
+import com.mixplus.serverGuide.common.storage.ParserMode;
 import com.mixplus.serverGuide.common.storage.ServerGuideConfig;
 import com.mixplus.serverGuide.parser.TextParser;
 import com.mixplus.serverGuide.sender.GuideSender;
@@ -38,15 +39,15 @@ public class RuleCommand implements CommandExecutor, TabCompleter {
         if (args.length != 1) {
             return guideSender.send(
                     sender,
-                    serverGuideConfig.rule(),
-                    method
+                    null,
+                    ParserMode.Rule
             );
         }
 
         return guideSender.send(
                 sender,
-                serverGuideConfig.rules().get(args[0]),
-                method
+                args[0],
+                ParserMode.Rules
         );
     }
 

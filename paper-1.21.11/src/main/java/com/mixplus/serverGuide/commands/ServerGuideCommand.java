@@ -88,7 +88,7 @@ public class ServerGuideCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length == 2) {
-            return switch (args[1].toLowerCase(Locale.ROOT)) {
+            return switch (args[0].toLowerCase(Locale.ROOT)) {
                 case "cache" -> StringUtils.filter.startsWith(
                         List.of("clear"),
                         args[1],
